@@ -6,14 +6,12 @@ Linked from `housing-policy/projects/final-project`.
 
 ## Writing the story
 
-The whole narrative lives in [`src/story.md`](src/story.md). Edit it with `bun dev` running and the page hot-reloads.
+The page is hand-written HTML in [`index.html`](index.html); [`src/story.md`](src/story.md) is the plain-text draft. Edit prose in `story.md`, then port the changes into `index.html` (kept in sync by hand, so the HTML can carry layout and interaction Markdown can't express).
 
-- Frontmatter (`kicker`, `title`, `subtitle`, `byline`, `cover`) fills the cover.
-- `##` headings start numbered chapters; `>` blockquotes become pull quotes; captions are auto-numbered `Fig. 01…`.
-- Standalone images render wider than the text; `<figure class="full">` spans the full screen.
-- Annotated byte diagrams: `<figure class="bytes">` with `<span style="--w: 34" data-label="Housing">` fields (see the example in `story.md`).
+- `<h2>` headings start numbered chapters; `<blockquote>` becomes a pull quote; `<figcaption>`s are auto-numbered `Fig. 01…`.
+- `<p><img></p>` renders wider than the text; `<figure class="full">` spans the full screen.
+- Annotated byte diagrams: `<figure class="bytes">` with `<span style="--w: 34" data-label="Housing">` fields.
 - Put local images in `public/images/` and reference them as `/images/name.jpg`.
-- Vue components (maps, charts) can be used inline once imported in a `<script setup>` block in the `.md` file.
 - Styling: [`src/style.css`](src/style.css).
 
 ## Recommended IDE Setup

@@ -1,7 +1,7 @@
 ---
 kicker: 42.4075° N, 71.1190° W — Housing Policy, Final Project
 title: Housing + Transportation
-subtitle: What it really costs to live where you live.
+subtitle: Making sense of an affordability indicator
 byline: Dustin Michels · Tufts University · Fall 2026
 # cover: /images/cover.jpg   # put images in public/images/
 ---
@@ -11,7 +11,7 @@ byline: Dustin Michels · Tufts University · Fall 2026
 <div class="with-aside">
 
 <figure class="aside">
-  <img src="/images/seesaw-labeled.gif" alt="Two people on a see-saw labeled Housing and Transportation: as one rises, the other falls." width="280" height="498">
+  <img src="/images/seesaw-ht.gif" alt="A see-saw with a house labeled Housing on one end and a bus labeled Transport on the other: as one rises, the other falls." width="320" height="320">
   <figcaption>The H+T see-saw.</figcaption>
 </figure>
 
@@ -52,13 +52,6 @@ An annotated diagram reads like a packet header: each field is a share of househ
 | ---------- | ------: | -------------: | --: |
 | Boston     |     34% |            15% | 49% |
 | Example    |     28% |            19% | 47% |
-
-![Standalone images sit wider than the text column](https://picsum.photos/id/1067/1600/900)
-
-<figure class="full">
-  <img src="https://picsum.photos/id/1048/2400/1000" alt="A full-bleed image">
-  <figcaption>Wrap an image in <code>&lt;figure class="full"&gt;</code> to span the full screen.</figcaption>
-</figure>
 
 ## Conclusion
 

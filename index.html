@@ -1,16 +1,160 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8">
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Housing + Transportation</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital@1&family=IBM+Plex+Mono:wght@400;500&display=swap">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital@1&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    />
+    <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <!-- Hand-synced from src/story.md: edit prose there, then port changes here. -->
+    <header class="cover grid">
+      <p class="kicker">42.4075° N, 71.1190° W — Housing Policy, Final Project</p>
+      <h1>Housing + Transportation</h1>
+      <p class="subtitle">What it really costs to live where you live.</p>
+      <p class="byline">Dustin Michels · Tufts University · Fall 2026</p>
+      <nav class="cover-links">
+        <a href="https://housing-transportation-map.netlify.app/" target="_blank" rel="noopener"
+          >H+T Map ↗</a
+        >
+        <a href="./tools/">Tools for policy makers</a>
+      </nav>
+    </header>
+
+    <main class="story">
+      <!-- Scroll scene: the intro pins full-screen while the Heavy Load spread slides up over it -->
+      <section class="scene">
+        <div class="intro">
+          <h2>Introduction</h2>
+
+          <div class="with-aside">
+            <figure class="aside">
+              <img
+                src="/images/seesaw-ht.gif"
+                alt="A see-saw with a house labeled Housing on one end and a bus labeled Transport on the other: as one rises, the other falls."
+                width="320"
+                height="320"
+              />
+              <figcaption>The H+T see-saw.</figcaption>
+            </figure>
+
+            <p>
+              Housing and transporation together comprise a formidable dual-burden for working
+              families. The two costs are linked, and often counteract each other with see-saw
+              polarity.
+            </p>
+
+            <p>
+              We see this on the individual level, when a family moves further away from job centers
+              in search of cheaper <em>housing</em>, incurring greater transporation costs, which
+              sometimes fully eclipse the savings. We also see it on the policy level, in that
+              policies which reduce transporation costs by making areas more walkable and
+              transit-rich often result in gentrification which can raise the cost of housing so
+              much as to render the transporatin savings meaningless.
+            </p>
+          </div>
+        </div>
+
+        <!-- Report spread: the figures stand on the same ground line the text rests on -->
+        <figure class="spread">
+          <div class="spread-text">
+            <p class="spread-source">Center for Neighborhood Technology · 2006</p>
+            <p class="spread-title"><cite>A Heavy Load</cite></p>
+            <p class="spread-sub">
+              The Combined Housing and Transportation Burdens of Working Families
+            </p>
+            <p>
+              Twenty years ago, the problem was spelled out clearly by the Center for Neighborhood
+              Technology (CNT) in there report
+              <a href="https://libraryarchives.metro.net/dpgtl/publications/heavy_load.pdf"
+                >“A heavy load.”</a
+              >
+              Unfortunately, as incomes have not kept up with the raising costs of housing and
+              transporations, it seems the problem has only gotten worse since.
+            </p>
+          </div>
+          <a
+            class="spread-art"
+            href="https://libraryarchives.metro.net/dpgtl/publications/heavy_load.pdf"
+          >
+            <img
+              src="/images/heavy-load-cutout.png"
+              alt="Illustration: a man and a woman strain to carry houses on their shoulders, each with a car balanced on the roof."
+              width="627"
+              height="478"
+            />
+          </a>
+          <figcaption>Illustration from <em>A Heavy Load</em> (CNT, 2006).</figcaption>
+        </figure>
+      </section>
+
+      <p>
+        Write the story here in plain Markdown. Paragraphs, <strong>bold</strong>, <em>italics</em>,
+        <a href="https://example.com">links</a> and lists all render with the site’s typography.
+        Each <code>##</code> heading starts a numbered chapter.
+      </p>
+
+      <blockquote>
+        <p>
+          A blockquote becomes a pull quote — use it for the one line you want readers to remember.
+        </p>
+      </blockquote>
+
+      <h2>Where the money goes</h2>
+
+      <p>
+        An annotated diagram reads like a packet header: each field is a share of household income.
+      </p>
+
+      <figure class="bytes">
+        <div class="bytes-row">
+          <span style="--w: 34" data-label="Housing">34%</span>
+          <span style="--w: 15" class="alt" data-label="Transport">15%</span>
+          <span style="--w: 51" class="rest" data-label="Everything else">51%</span>
+        </div>
+        <div class="bytes-ruler">
+          <span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span>
+        </div>
+        <figcaption>
+          Typical Boston-area household budget. Widths set with <code>--w</code>.
+        </figcaption>
+      </figure>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Metro area</th>
+            <th style="text-align: right">Housing</th>
+            <th style="text-align: right">Transportation</th>
+            <th style="text-align: right">H+T</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Boston</td>
+            <td style="text-align: right">34%</td>
+            <td style="text-align: right">15%</td>
+            <td style="text-align: right">49%</td>
+          </tr>
+          <tr>
+            <td>Example</td>
+            <td style="text-align: right">28%</td>
+            <td style="text-align: right">19%</td>
+            <td style="text-align: right">47%</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Conclusion</h2>
+
+      <p>Keep writing. The page is one continuous scroll.</p>
+    </main>
   </body>
 </html>
