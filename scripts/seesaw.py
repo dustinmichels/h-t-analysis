@@ -11,7 +11,7 @@ PX, PY = 160, 214  # pivot
 HALF = 128  # half plank length
 GROUND = 262
 TILT = math.radians(13)
-N = 60
+N = 96
 
 
 def p(x, y):

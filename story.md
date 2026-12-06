@@ -11,15 +11,15 @@ byline: Dustin Michels · Tufts University · Fall 2026
 <div class="with-aside">
 
 <figure class="aside">
-  <img src="/images/seesaw-ht.gif" alt="A see-saw with a house labeled Housing on one end and a bus labeled Transport on the other: as one rises, the other falls." width="320" height="320">
+  <img src="/images/seesaw-ht.gif" alt="A see-saw with a house labeled Housing on one end and a car labeled Transport on the other: as one rises, the other falls." width="320" height="320">
   <figcaption>The H+T see-saw.</figcaption>
 </figure>
 
-Housing and transporation together comprise a formidable dual-burden for working families. The two costs are linked, and often counteract each other with see-saw polarity.
+Housing and transportation together represent a formidable dual burden for working families. Additionally, the two costs are linked, oftentimes moving in opposite directions.
 
-We see this on the individual level, when a family moves further away from job centers in search of cheaper _housing_, incurring greater transporation costs, which sometimes fully eclipse the savings. We also see it on the policy level, in that policies which reduce transporation costs by making areas more walkable and transit-rich often result in gentrification which can raise the cost of housing so much as to render the transporatin savings meaningless.
+We see this on the _individual_ level, e.g., when a family moves further away from job centers in search of cheaper housing, incurring greater transportation costs, which sometimes fully eclipse the savings. We also see it on the _policy_ level, in that policies that reduce transportation costs by making areas more walkable and transit-rich often result in gentrification that can raise the cost of housing so much as to render the transportation savings meaningless.
 
-Twenty years ago, the problem was spelled out clearly by the Center for Neighborhood Technology (CNT) in there report ["A heavy load."](https://libraryarchives.metro.net/dpgtl/publications/heavy_load.pdf) Unfortunately, as incomes have not kept up with the raising costs of housing and transporations, it seems the problem has only gotten worse since.
+Twenty years ago, the problem was spelled out clearly by the Center for Neighborhood Technology (CNT) in their report ["A heavy load."](https://libraryarchives.metro.net/dpgtl/publications/heavy_load.pdf) Unfortunately, as incomes have not kept up with the rising costs of housing and transportation, it seems the problem has only gotten worse since.
 
 </div>
 
