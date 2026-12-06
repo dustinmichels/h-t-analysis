@@ -4,6 +4,17 @@ Final project for the housing policy paper: a rich, scrolling narrative page (in
 
 Linked from `housing-policy/projects/final-project`.
 
+## Writing the story
+
+The whole narrative lives in [`src/story.md`](src/story.md). Edit it with `bun dev` running and the page hot-reloads.
+
+- Frontmatter (`title`, `subtitle`, `byline`, `cover`) fills the full-screen cover.
+- `##` headings start chapters; `>` blockquotes become pull quotes.
+- Standalone images render wider than the text; `<figure class="full">` spans the full screen.
+- Put local images in `public/images/` and reference them as `/images/name.jpg`.
+- Vue components (maps, charts) can be used inline once imported in a `<script setup>` block in the `.md` file.
+- Styling: [`src/style.css`](src/style.css).
+
 ## Recommended IDE Setup
 
 [VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).

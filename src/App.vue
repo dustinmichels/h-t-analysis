@@ -1,11 +1,16 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import Story, * as meta from './story.md'
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <header class="cover grid">
+    <p v-if="meta.kicker" class="kicker">{{ meta.kicker }}</p>
+    <h1>{{ meta.title }}</h1>
+    <p v-if="meta.subtitle" class="subtitle">{{ meta.subtitle }}</p>
+    <p v-if="meta.byline" class="byline">{{ meta.byline }}</p>
+    <img v-if="meta.cover" class="cover-image" :src="meta.cover" alt="" />
+  </header>
+  <main>
+    <Story />
+  </main>
 </template>
-
-<style scoped></style>
