@@ -11,14 +11,53 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital@1&family=IBM+Plex+Mono:wght@400;500&display=swap"
     />
+    <!-- Loading state: hide the page until main.ts has applied style.css and fonts -->
+    <style>
+      html:not(.loaded) {
+        background: #f5f7f2;
+      }
+      html:not(.loaded) body {
+        visibility: hidden;
+      }
+      html:not(.loaded)::after {
+        content: '';
+        position: fixed;
+        inset: 50% auto auto 50%;
+        width: 2rem;
+        height: 2rem;
+        margin: -1rem 0 0 -1rem;
+        border: 3px solid #cfd8cb;
+        border-top-color: #3f6b52;
+        border-radius: 50%;
+        animation: page-spin 0.8s linear infinite;
+      }
+      @keyframes page-spin {
+        to {
+          transform: rotate(1turn);
+        }
+      }
+    </style>
+    <noscript><style>html:not(.loaded) body { visibility: visible; } html::after { display: none; }</style></noscript>
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
-    <!-- Hand-synced from src/story.md: edit prose there, then port changes here. -->
+    <!-- Hand-synced from story.md: edit prose there, then port changes here. -->
     <header class="cover grid">
-      <p class="kicker">42.4075° N, 71.1190° W — Housing Policy, Final Project</p>
+      <!-- Laptop stickers in the cover's empty corner -->
+      <a class="sticker sticker-tufts" href="https://www.tufts.edu/" target="_blank" rel="noopener"
+        ><img src="/images/sticker-tufts.png" alt="Tufts University" width="329" height="360"
+      /></a>
+      <a
+        class="sticker sticker-uep"
+        href="https://as.tufts.edu/uep/"
+        target="_blank"
+        rel="noopener"
+        aria-label="Tufts Urban and Environmental Policy and Planning"
+        >UEP</a
+      >
+      <p class="kicker">42.4055° N, 71.1164° W — Housing Policy, Final Project</p>
       <h1>Housing + Transportation</h1>
-      <p class="subtitle">What it really costs to live where you live.</p>
+      <p class="subtitle">Making sense of an affordability indicator</p>
       <p class="byline">Dustin Michels · Tufts University · Fall 2026</p>
       <nav class="cover-links">
         <a href="https://housing-transportation-map.netlify.app/" target="_blank" rel="noopener"
@@ -91,7 +130,7 @@
               height="478"
             />
           </a>
-          <figcaption>Illustration from <em>A Heavy Load</em> (CNT, 2006).</figcaption>
+          <figcaption>From CNT’s <em>A Heavy Load</em> (2006).</figcaption>
         </figure>
       </section>
 

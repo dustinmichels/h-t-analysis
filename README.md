@@ -6,7 +6,7 @@ Linked from `housing-policy/projects/final-project`.
 
 ## Writing the story
 
-The page is hand-written HTML in [`index.html`](index.html); [`src/story.md`](src/story.md) is the plain-text draft. Edit prose in `story.md`, then port the changes into `index.html` (kept in sync by hand, so the HTML can carry layout and interaction Markdown can't express).
+The page is hand-written HTML in [`index.html`](index.html); [`story.md`](story.md) is the plain-text draft. Edit prose in `story.md`, then port the changes into `index.html` (kept in sync by hand, so the HTML can carry layout and interaction Markdown can't express).
 
 - `<h2>` headings start numbered chapters; `<blockquote>` becomes a pull quote; `<figcaption>`s are auto-numbered `Fig. 01…`.
 - `<p><img></p>` renders wider than the text; `<figure class="full">` spans the full screen.

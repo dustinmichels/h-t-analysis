@@ -40,13 +40,14 @@ def house(d, cx, by):
     d.rectangle([p(cx - 22, by - 25), p(cx - 12, by - 15)], fill=PAPER, outline=INK, width=2 * S)
 
 
-def bus(d, cx, by):
-    w, h = 66, 34
-    d.rounded_rectangle([p(cx - w / 2, by - h - 6), p(cx + w / 2, by - 6)], radius=6 * S, fill=ACCENT, outline=INK, width=2 * S)
-    for i in range(4):
-        x = cx - w / 2 + 6 + i * 14
-        d.rectangle([p(x, by - h), p(x + 10, by - h + 11)], fill=PAPER, outline=INK, width=S * 2)
-    d.line([p(cx - w / 2, by - 16), p(cx + w / 2, by - 16)], fill=GREEN2, width=3 * S)
+def car(d, cx, by):
+    w = 66
+    cabin = [(cx - 20, by - 22), (cx - 12, by - 36), (cx + 12, by - 36), (cx + 22, by - 22)]
+    d.polygon([p(*q) for q in cabin], fill=ACCENT, outline=INK, width=2 * S)
+    d.polygon([p(cx - 15, by - 23), p(cx - 10, by - 33), p(cx - 1, by - 33), p(cx - 1, by - 23)], fill=PAPER, outline=INK, width=S * 2)
+    d.polygon([p(cx + 3, by - 23), p(cx + 3, by - 33), p(cx + 10, by - 33), p(cx + 17, by - 23)], fill=PAPER, outline=INK, width=S * 2)
+    d.rounded_rectangle([p(cx - w / 2, by - 24), p(cx + w / 2, by - 6)], radius=6 * S, fill=ACCENT, outline=INK, width=2 * S)
+    d.line([p(cx - w / 2 + 2, by - 16), p(cx + w / 2 - 2, by - 16)], fill=GREEN2, width=3 * S)
     for x in (cx - w / 2 + 14, cx + w / 2 - 14):
         d.ellipse([p(x - 7, by - 13), p(x + 7, by + 1)], fill=INK)
         d.ellipse([p(x - 2.5, by - 8.5), p(x + 2.5, by - 3.5)], fill=PAPER)
@@ -84,7 +85,7 @@ def frame(t):
     lx, ly = rot(-HALF + 30, -7)
     rx, ry = rot(HALF - 34, -7)
     house(d, lx, ly)
-    bus(d, rx, ry)
+    car(d, rx, ry)
     label(d, "HOUSING", lx, ly - 76)
     label(d, "TRANSPORT", rx, ry - 62)
 

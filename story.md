@@ -1,5 +1,5 @@
 ---
-kicker: 42.4075° N, 71.1190° W — Housing Policy, Final Project
+kicker: 42.4055° N, 71.1164° W — Housing Policy, Final Project
 title: Housing + Transportation
 subtitle: Making sense of an affordability indicator
 byline: Dustin Michels · Tufts University · Fall 2026
