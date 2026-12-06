@@ -55,6 +55,14 @@ body {
   border-bottom: 1px solid var(--ink);
   position: relative; /* anchors the stickers; sticky (below) also anchors */
 }
+@media (max-width: 64rem) {
+  /* reserve the sticker stack's height (tufts offset + ~0.7 × rotated UEP) so it can't cover the title */
+  .cover {
+    padding-top: calc(
+      clamp(3rem, 10svh, 7rem) + clamp(6.5rem, 15vw, 12rem) + 0.7 * clamp(9.5rem, 19vw, 15rem) + 1.5rem
+    );
+  }
+}
 .cover .sticker {
   grid-column: auto; /* absolute → position against the whole cover, not a grid track */
   position: absolute;
@@ -229,6 +237,11 @@ body {
   margin: 0;
   padding-right: 1.5rem;
 }
+@media (max-width: 30rem) {
+  .story blockquote {
+    font-size: 1.2rem;
+  }
+}
 
 /* Figures */
 .story img {
@@ -277,6 +290,14 @@ body {
   /* hang half the figure into the annotation gutter */
   .story figure.aside {
     margin-right: calc(var(--gutter) * -0.6);
+  }
+}
+@media (max-width: 30rem) {
+  /* a float leaves the text a sliver of column on phones: center the figure above it */
+  .story figure.aside {
+    float: none;
+    width: min(65%, 14rem);
+    margin: 0 auto 2.5rem;
   }
 }
 /* Offset hatched "print shadow", same pattern as the byte diagram */
@@ -393,7 +414,6 @@ body {
   grid-column: text;
 }
 .intro {
-  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -405,7 +425,6 @@ body {
 }
 .story .scene > .spread {
   grid-column: wide;
-  min-height: 100svh;
   align-content: center;
   margin: 0;
   padding: 4rem 0;
@@ -432,6 +451,11 @@ body {
   .intro {
     position: sticky;
     top: 0;
+  }
+  /* screen-tall only while pinned; unpinned they'd just add blank space */
+  .intro,
+  .story .scene > .spread {
+    min-height: 100svh;
   }
 }
 @supports (animation-timeline: view()) {
@@ -541,6 +565,15 @@ body {
   font: 0.7rem/1 var(--mono);
   color: var(--muted);
 }
+@media (max-width: 36rem) {
+  /* stagger labels so narrow fields don't collide */
+  .bytes-row {
+    margin-top: 3.4rem;
+  }
+  .bytes-row > span:nth-child(even)::before {
+    height: 2.8rem;
+  }
+}
 
 /* Tables */
 .story table {
@@ -561,6 +594,15 @@ body {
 .story td {
   border-bottom: 1px solid var(--rule);
   padding: 0.55rem 0.75rem;
+}
+@media (max-width: 30rem) {
+  .story th,
+  .story td {
+    padding-inline: 0.3rem;
+  }
+  .story th {
+    letter-spacing: 0;
+  }
 }
 .story td[style*='right'] {
   font-family: var(--mono);
