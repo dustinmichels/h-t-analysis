@@ -90,6 +90,21 @@ body {
   margin-top: 3rem;
   border: 1px solid var(--ink);
 }
+.cover-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 2rem;
+  font: 500 0.8rem/1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.cover-links a {
+  color: var(--ink);
+}
+.cover-links a::after {
+  content: ' →';
+}
 
 /* Story */
 .story {
@@ -167,8 +182,8 @@ body {
   width: 100%;
   height: auto;
 }
-.story > p:has(> img:only-child),
-.story figure {
+/* :where() keeps :has() from out-ranking figure modifiers after minification */
+.story > :where(p:has(> img:only-child), figure) {
   grid-column: wide;
   margin: 3rem 0;
 }
@@ -191,6 +206,63 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--ink);
+}
+
+/* Small figure floated beside text: wrap figure + paragraphs in <div class="with-aside"> */
+.with-aside {
+  display: flow-root;
+}
+.story figure.aside {
+  float: right;
+  width: min(40%, 14rem);
+  margin: 0.4rem 0 1rem 1.75rem;
+  position: relative;
+  isolation: isolate;
+}
+@media (min-width: 64rem) {
+  /* hang half the figure into the annotation gutter */
+  .story figure.aside {
+    margin-right: calc(var(--gutter) * -0.6);
+  }
+}
+/* Offset hatched "print shadow", same pattern as the byte diagram */
+.story figure.aside::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0.6rem;
+  left: 0.6rem;
+  width: 100%;
+  aspect-ratio: 280 / 498;
+  background: repeating-linear-gradient(-45deg, var(--green) 0 5px, var(--green-2) 5px 6px);
+  border: 1px solid var(--ink);
+}
+/* Mute the photo's bright palette to sit with the paper tones; full color on hover */
+.story figure.aside img {
+  border: 1px solid var(--ink);
+  filter: grayscale(0.4) sepia(0.2) contrast(1.05) brightness(1.03);
+  transition: filter 0.4s ease;
+}
+.story figure.aside:hover img {
+  filter: none;
+}
+.story figure.aside figcaption {
+  margin-top: 1.1rem;
+  font-size: 0.75rem;
+}
+/* Transparent cutout: muted at rest; on hover the load lifts, casts a shadow, and regains color */
+.story figure.cutout img {
+  filter: grayscale(0.4) sepia(0.2) drop-shadow(0 0.25rem 0.15rem rgb(0 0 0 / 0.15));
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+.story figure.cutout:hover img {
+  filter: drop-shadow(0 1.25rem 0.75rem rgb(0 0 0 / 0.25));
+  transform: translateY(-0.5rem) scale(1.02);
+}
+@media (prefers-reduced-motion: reduce) {
+  .story figure.cutout:hover img {
+    transform: none;
+  }
 }
 
 /* Annotated byte diagram: <figure class="bytes"> with spans sized by --w */

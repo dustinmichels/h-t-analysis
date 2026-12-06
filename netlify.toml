@@ -1,0 +1,9 @@
+[build]
+command = "bun run build"
+publish = "dist"
+
+# The map moved to its own site.
+[[redirects]]
+from = "/map/*"
+to = "https://housing-transportation-map.netlify.app/:splat"
+status = 301

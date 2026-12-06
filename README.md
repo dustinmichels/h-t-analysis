@@ -8,9 +8,10 @@ Linked from `housing-policy/projects/final-project`.
 
 The whole narrative lives in [`src/story.md`](src/story.md). Edit it with `bun dev` running and the page hot-reloads.
 
-- Frontmatter (`title`, `subtitle`, `byline`, `cover`) fills the full-screen cover.
-- `##` headings start chapters; `>` blockquotes become pull quotes.
+- Frontmatter (`kicker`, `title`, `subtitle`, `byline`, `cover`) fills the cover.
+- `##` headings start numbered chapters; `>` blockquotes become pull quotes; captions are auto-numbered `Fig. 01…`.
 - Standalone images render wider than the text; `<figure class="full">` spans the full screen.
+- Annotated byte diagrams: `<figure class="bytes">` with `<span style="--w: 34" data-label="Housing">` fields (see the example in `story.md`).
 - Put local images in `public/images/` and reference them as `/images/name.jpg`.
 - Vue components (maps, charts) can be used inline once imported in a `<script setup>` block in the `.md` file.
 - Styling: [`src/style.css`](src/style.css).
