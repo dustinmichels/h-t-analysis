@@ -63,22 +63,68 @@ body {
     );
   }
 }
+/* How far the bottom-right corner is peeled: the fold is the line u + v = --peel
+   in the sticker's own 0–1 box coords (2 = flat, smaller = more peeled). */
+@property --peel {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 2;
+}
 .cover .sticker {
   grid-column: auto; /* absolute → position against the whole cover, not a grid track */
   position: absolute;
   user-select: none;
   filter: drop-shadow(0 2px 3px rgb(30 42 35 / 0.25));
-  transition: scale 0.15s ease;
+  --peel: 2;
+  transition: --peel 0.35s cubic-bezier(0.3, 1.3, 0.5, 1);
 }
 .cover .sticker:hover,
 .cover .sticker:focus-visible {
-  scale: 1.06;
+  --peel: var(--peel-to, 1.62);
+}
+/* Front face loses the corner beyond the fold. Clipped on a child, not the link,
+   so the link's hover area stays whole and the peel can't flicker. */
+.sticker-tufts img {
+  clip-path: polygon(
+    -50% -50%,
+    150% -50%,
+    150% calc((var(--peel) - 1.5) * 100%),
+    calc((var(--peel) - 1.5) * 100%) 150%,
+    -50% 150%
+  );
+}
+/* Back face: the cut-off corner, reflected across the fold, shaded darker at the crease */
+.cover .sticker::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom right,
+    #cfcdc5 calc(var(--peel) * 50%),
+    #f1efe8 calc(var(--peel) * 50% + 6%),
+    #fff
+  );
+  clip-path: polygon(
+    100% calc((var(--peel) - 1) * 100%),
+    100% 100%,
+    calc((var(--peel) - 1) * 100%) 100%
+  );
+  /* reflection across u + v = peel; --ar = width / height */
+  transform-origin: 0 0;
+  transform: translate(calc(var(--peel) * 100%), calc(var(--peel) * 100%))
+    matrix(0, calc(-1 / var(--ar)), calc(-1 * var(--ar)), 0, 0, 0);
 }
 .sticker-tufts {
+  --ar: calc(329 / 360);
+  --peel-to: 1.3; /* the cutout's bottom-right corner is empty, so fold deeper to reach the art */
   top: clamp(3rem, 10svh, 7rem);
   right: clamp(1.5rem, 12vw, 14rem);
   width: clamp(7rem, 16vw, 13rem);
   rotate: 8deg;
+}
+.sticker-tufts::after {
+  mask: url(/images/sticker-tufts.png) 0 0 / 100% 100%; /* back takes the die-cut shape */
 }
 .sticker-tufts img {
   display: block;
@@ -86,19 +132,51 @@ body {
   height: auto;
 }
 .sticker-uep {
+  --ar: 1.6;
+  --peel-to: 1.45;
   top: calc(clamp(3rem, 10svh, 7rem) + clamp(6.5rem, 15vw, 12rem));
   right: calc(clamp(1.5rem, 12vw, 14rem) + clamp(3.5rem, 8vw, 7rem));
-  display: grid;
-  place-items: center;
   width: clamp(9.5rem, 19vw, 15rem);
   aspect-ratio: 1.6;
-  border-radius: 50%;
-  background: #fff;
   color: #111;
   text-decoration: none;
   font: 600 clamp(2.4rem, 5.4vw, 4.5rem) / 1 var(--sans);
   letter-spacing: 0.02em;
   rotate: -30deg;
+}
+/* The face (white oval + text) is a child, so the text folds away with the corner */
+.sticker-uep span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  /* UEP peels from the bottom-left: the Tufts rules mirrored left–right,
+     fold line (1 − u) + v = --peel */
+  clip-path: polygon(
+    150% -50%,
+    -50% -50%,
+    -50% calc((var(--peel) - 1.5) * 100%),
+    calc((2.5 - var(--peel)) * 100%) 150%,
+    150% 150%
+  );
+}
+.cover .sticker-uep::after {
+  border-radius: 50%;
+  background: linear-gradient(
+    to bottom left,
+    #cfcdc5 calc(var(--peel) * 50%),
+    #f1efe8 calc(var(--peel) * 50% + 6%),
+    #fff
+  );
+  clip-path: polygon(
+    0 calc((var(--peel) - 1) * 100%),
+    0 100%,
+    calc((2 - var(--peel)) * 100%) 100%
+  );
+  transform: translate(calc((1 - var(--peel)) * 100%), calc((var(--peel) - 1) * 100%))
+    matrix(0, calc(1 / var(--ar)), var(--ar), 0, 0, 0);
 }
 /* Stickers slap on after the page has faded in */
 @media (prefers-reduced-motion: no-preference) {
@@ -334,8 +412,22 @@ body {
 }
 .spread-art {
   grid-area: art;
-  display: block;
+  display: flex;
+  align-items: flex-end;
+  gap: 4%;
   padding-right: 1.5rem;
+}
+/* flex-grow = intrinsic width, so both figures render at the same scale */
+.walker {
+  min-width: 0;
+  height: auto;
+  transform-origin: 50% 100%;
+}
+.walker-man {
+  flex: 473 1 0;
+}
+.walker-woman {
+  flex: 512 1 0;
 }
 .spread-text {
   grid-area: text;
@@ -375,17 +467,23 @@ body {
   background: repeating-linear-gradient(-45deg, var(--green) 0 5px, var(--green-2) 5px 6px) top / 100% 0.5rem
     no-repeat;
 }
-/* Muted at rest; on hover the load lifts off the ground and regains color */
+/* Muted at rest; on hover each figure regains color and reacts to its load differently */
 .spread-art img {
   filter: grayscale(0.4) sepia(0.2) drop-shadow(0 0.25rem 0.15rem rgb(0 0 0 / 0.15));
-  transition: filter 0.4s ease, transform 0.4s ease;
+  transition: filter 0.4s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.spread-art:hover img {
-  filter: drop-shadow(0 1.25rem 0.75rem rgb(0 0 0 / 0.25));
-  transform: translateY(-0.5rem) scale(1.02);
+/* the man buckles: knees give, the weight squashes him toward the ground */
+.walker-man:hover {
+  filter: drop-shadow(0 0.15rem 0.1rem rgb(0 0 0 / 0.35));
+  transform: translateY(0.3rem) rotate(2deg) scale(1.02, 0.95);
+}
+/* the woman heaves: she hoists the house up and leans back under it */
+.walker-woman:hover {
+  filter: drop-shadow(0 1.5rem 0.9rem rgb(0 0 0 / 0.25));
+  transform: translateY(-0.9rem) rotate(-3deg) scale(1.03);
 }
 @media (prefers-reduced-motion: reduce) {
-  .spread-art:hover img {
+  .spread-art img:hover {
     transform: none;
   }
 }
@@ -403,7 +501,7 @@ body {
   }
 }
 
-/* Scroll scene: the intro fills one screen and pins; the Heavy Load spread slides up over it */
+/* Scroll scene: the intro fills one screen and pins; the Heavy Load sheet (spread + chart) slides up over it */
 .story > .scene {
   grid-column: full;
   display: grid;
@@ -423,18 +521,27 @@ body {
 .story .intro > h2 {
   margin-top: 0;
 }
-.story .scene > .spread {
-  grid-column: wide;
-  align-content: center;
-  margin: 0;
-  padding: 4rem 0;
+/* opaque full-bleed sheet so the pinned intro disappears beneath it */
+.story .scene > .sheet {
+  grid-column: full;
+  display: grid;
+  grid-template-columns: subgrid;
   position: relative;
-  border-top: 1px solid var(--ink);
-  /* full-bleed paper sheet so the pinned intro disappears beneath it */
   background: var(--paper);
-  box-shadow: 0 0 0 100vmax var(--paper);
-  clip-path: inset(0 -100vmax);
+  padding-bottom: 2rem;
+}
+.sheet > * {
+  grid-column: wide;
+}
+.story .sheet > .spread {
+  margin: 0;
+  padding-top: 4rem;
+  border-top: 1px solid var(--ink);
   view-timeline: --spread;
+}
+/* the chart reads as the spread's evidence: keep it tight under the ground line */
+.story .sheet > .ht-chart {
+  margin: 2.5rem 0 0;
 }
 /* Pin only where the cover/intro fit the viewport, else their ends would be covered unread.
    The story is an opaque sheet that slides up over the pinned cover, as the spread does over the intro. */
@@ -454,7 +561,7 @@ body {
   }
   /* screen-tall only while pinned; unpinned they'd just add blank space */
   .intro,
-  .story .scene > .spread {
+  .story .scene > .sheet {
     min-height: 100svh;
   }
 }
@@ -462,8 +569,8 @@ body {
   @media (prefers-reduced-motion: no-preference) {
     .intro,
     .spread-text,
-    .spread-art,
-    .story .scene > .spread figcaption {
+    .walker,
+    .story .sheet > .spread figcaption {
       animation: linear both;
       animation-timeline: --spread;
     }
@@ -476,17 +583,25 @@ body {
       animation-timeline: --story;
       animation-range: entry 0% entry 100%;
     }
-    .spread-art {
-      animation-name: haul-in;
+    /* each figure trudges in from the left and the load settles on arrival;
+       the woman leads, the man trails a step behind */
+    .walker {
+      animation-name: walk-in;
+      animation-timing-function: ease-in-out; /* per step, so each footfall eases */
+    }
+    .walker-woman {
+      animation-range: entry 0% entry 70%;
+    }
+    .walker-man {
       animation-range: entry 10% entry 80%;
     }
     .spread-text {
       animation-name: slide-in;
-      animation-range: entry 35% entry 95%;
+      animation-range: entry 30% entry 85%;
     }
-    .story .scene > .spread figcaption {
+    .story .sheet > .spread figcaption {
       animation-name: draw-ground;
-      animation-range: entry 60% entry 100%;
+      animation-range: entry 50% entry 100%;
     }
   }
 }
@@ -496,10 +611,39 @@ body {
     transform: translateY(-4vh) scale(0.94);
   }
 }
-@keyframes haul-in {
-  from {
+/* translate/rotate/scale (not transform) so the hover lift still applies on top */
+@keyframes walk-in {
+  0% {
     opacity: 0;
-    transform: translateX(45%);
+    translate: -6rem 0;
+    rotate: -3deg;
+  }
+  20% {
+    opacity: 1;
+    translate: -4.5rem -0.4rem;
+    rotate: 2deg;
+  }
+  40% {
+    translate: -3rem 0;
+    rotate: -2deg;
+  }
+  60% {
+    translate: -1.5rem -0.3rem;
+    rotate: 1.5deg;
+  }
+  /* stops, and the load lands: a squash, then a small rebound */
+  80% {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1.04 0.94;
+  }
+  90% {
+    scale: 0.99 1.02;
+  }
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
   }
 }
 @keyframes slide-in {
@@ -572,6 +716,154 @@ body {
   }
   .bytes-row > span:nth-child(even)::before {
     height: 2.8rem;
+  }
+}
+
+/* H+T stacked columns (after CNT's A Heavy Load): bar heights from --h / --t, in % of income */
+.story figure.ht-chart {
+  view-timeline: --ht; /* named so the bars still track page scroll inside .ht-scroll */
+}
+.ht-scroll {
+  overflow-x: auto;
+  padding-top: 1rem; /* room for the pop overshoot */
+}
+.ht-bars {
+  --u: 0.3rem; /* height of 1% */
+  display: flex;
+  min-width: 44rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 500 0.7rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.ht-bars > li {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  text-align: center;
+  transition: opacity 0.15s;
+}
+/* hover: fade the other bars and show this one's numbers (from its aria-label) */
+.ht-bars:hover > li:not(:hover) {
+  opacity: 0.4;
+}
+.ht-bars > li:hover::after {
+  content: attr(aria-label);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: max-content;
+  max-width: 11rem;
+  padding: 0.4rem 0.5rem;
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 0.7rem/1.4 var(--mono);
+  text-align: left;
+  pointer-events: none;
+}
+/* keep the last few tooltips inside the scroll box */
+.ht-bars > li:nth-last-child(-n + 6):hover::after {
+  left: auto;
+  right: 0;
+}
+.ht-bars b {
+  padding-bottom: 0.35rem;
+  font: inherit;
+}
+.ht-bars .t,
+.ht-bars .h {
+  display: grid;
+  place-items: center;
+  margin: 0 14%;
+  border: 1px solid var(--ink);
+  transform-origin: bottom;
+}
+.ht-bars .t {
+  height: calc(var(--t) * var(--u));
+  border-bottom: 0;
+  background: var(--green-2);
+}
+.ht-bars .h {
+  height: calc(var(--h) * var(--u));
+  background: var(--accent);
+  color: var(--paper);
+}
+.ht-bars small {
+  height: 10rem;
+  writing-mode: vertical-rl;
+  rotate: 180deg; /* read bottom-up; after the flip, bottom/end edges face the bars */
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--ink); /* the axis line */
+  text-align: end;
+  font: 0.72rem/1 var(--sans);
+  color: var(--muted);
+}
+.ht-bars .avg {
+  font-weight: 700;
+}
+.ht-bars .avg small {
+  font-weight: 600;
+  color: var(--ink);
+}
+.ht-legend {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0.75rem 0 0;
+  font: 500 0.7rem/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.ht-legend span {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink);
+}
+.ht-legend span::before {
+  content: '';
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1px solid var(--ink);
+  background: var(--green-2);
+}
+.ht-legend .h::before {
+  background: var(--accent);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* bars pop up left to right as the chart scrolls in: housing, then transport stacks on, then the total */
+    .ht-bars > li {
+      --s: calc(12% + var(--i) * 0.6%); /* left to right; done before the chart is centered */
+    }
+    .ht-bars > li > :not(small) {
+      animation: linear both;
+      animation-timeline: --ht;
+    }
+    .ht-bars > li > .h {
+      animation-name: bar-pop;
+      animation-range: cover var(--s) cover calc(var(--s) + 5%);
+    }
+    .ht-bars > li > .t {
+      animation-name: bar-pop;
+      animation-range: cover calc(var(--s) + 3%) cover calc(var(--s) + 8%);
+    }
+    .ht-bars > li > b {
+      animation-name: slide-in;
+      animation-range: cover calc(var(--s) + 7%) cover calc(var(--s) + 10%);
+    }
+  }
+}
+@keyframes bar-pop {
+  from {
+    transform: scaleY(0);
+  }
+  70% {
+    transform: scaleY(1.06);
   }
 }
 
